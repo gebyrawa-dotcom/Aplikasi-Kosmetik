@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumière Beauty – Toko Kosmetik Online</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=DM+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head><body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#beranda">Lumière Beauty</a>
+  <nav class="dnav" aria-label="Menu utama">
+    <a href="#beranda" data-nav="beranda">Beranda</a>
+    <a href="#keranjang" data-nav="keranjang">Keranjang <span class="cnt">0</span></a>
+    <a href="#pesanan" data-nav="pesanan">Pesanan</a>
+    <a href="#akun" data-nav="akun">Akun</a>
+  </nav>
+</div></header>
+
+<section id="v-beranda">
+  <div class="hero"><div class="wrap">
+    <h1>Kosmetik pilihan untuk kulitmu</h1>
+    <p>Belanja lipstik, serum, dan makeup harian. Pesan sekarang, kami proses secepatnya.</p>
+  </div></div>
+  <main class="wrap">
+    <div class="bar">
+      <input id="q" type="search" placeholder="Cari produk" aria-label="Cari produk">
+      <select id="cat" aria-label="Kategori"><option value="">Semua kategori</option></select>
+    </div>
+    <div class="grid" id="grid"><p class="empty">Memuat produk…</p></div>
+  </main>
+</section>
+
+<section id="v-keranjang" class="wrap view" hidden>
+  <h2>Keranjang</h2>
+  <div id="cartList"></div>
+  <div class="row"><b>Total</b><b class="price" id="total">Rp 0</b></div>
+  <div id="needLogin" class="note" hidden>Masuk atau daftar dulu untuk memesan. <a href="#akun">Buka halaman Akun</a></div>
+  <div class="form" id="checkoutForm" hidden>
+    <h3>Data pengiriman</h3>
+    <div><label for="nm">Nama</label><input id="nm" autocomplete="name"></div>
+    <div><label for="hp">No. WhatsApp</label><input id="hp" inputmode="tel" autocomplete="tel"></div>
+    <div><label for="al">Alamat pengiriman</label><textarea id="al" rows="3" autocomplete="street-address"></textarea></div>
+    <button class="btn" id="checkout">Pesan sekarang</button>
+  </div>
+</section>
+
+<section id="v-pesanan" class="wrap view" hidden>
+  <h2>Pesanan saya</h2>
+  <div id="orderList"></div>
+</section>
+
+<section id="v-akun" class="wrap view" hidden>
+  <h2>Akun</h2>
+  <div id="authBox" hidden>
+    <div class="card intro">
+      <h3>Akun Toko</h3>
+      <p>Masuk sebagai Admin atau Pembeli. Pendaftaran admin tersedia terpisah, tetapi akses admin tetap harus disetujui pemilik melalui Supabase.</p>
+    </div>
+    <div class="card form">
+      <div class="tabs3" role="tablist" aria-label="Pilih masuk atau daftar">
+        <button id="mIn" class="on">Masuk</button><button id="mBuyer">Daftar Pembeli</button><button id="mAdmin">Daftar Admin</button>
+      </div>
+      <div><label for="em">Email</label><input id="em" type="email" autocomplete="username"></div>
+      <div><label for="pw">Kata sandi (min. 6 karakter)</label><input id="pw" type="password" autocomplete="current-password"></div>
+      <div id="authMsg" class="note err" role="alert" hidden></div>
+      <button class="btn" id="authBtn">Masuk</button>
+    </div>
+  </div>
+  <div id="profBox" class="card form" hidden>
+    <p>Masuk sebagai <b id="mail"></b></p>
+    <div class="note" id="pending" hidden>Pendaftaran admin kamu menunggu persetujuan pemilik.</div>
+    <div><label for="pn">Nama</label><input id="pn" autocomplete="name"></div>
+    <div><label for="pph">No. WhatsApp</label><input id="pph" inputmode="tel" autocomplete="tel"></div>
+    <div><label for="pa">Alamat</label><textarea id="pa" rows="3" autocomplete="street-address"></textarea></div>
+    <button class="btn" id="saveProf">Simpan profil</button>
+    <a class="btn ghost" id="adminLink" href="admin.html" hidden>Buka panel staf</a>
+    <button class="btn ghost" id="logoutBtn">Keluar</button>
+  </div>
+</section>
+
+<nav class="bnav" aria-label="Menu utama">
+  <a href="#beranda" data-nav="beranda">Beranda</a>
+  <a href="#keranjang" data-nav="keranjang">Keranjang <span class="cnt">0</span></a>
+  <a href="#pesanan" data-nav="pesanan">Pesanan</a>
+  <a href="#akun" data-nav="akun">Akun</a>
+</nav>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="js/config.js"></script>
+<script src="js/common.js"></script>
+<script src="js/shop.js"></script>
+</body></html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="id"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel Staf – Lumière Beauty</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=DM+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head><body>
+<div id="loginBox" class="login" hidden>
+  <h1>Masuk panel staf</h1>
+  <div class="form">
+    <fieldset class="roles"><legend>Masuk sebagai</legend>
+      <label><input type="radio" name="want" value="admin" checked> Admin</label>
+      <label><input type="radio" name="want" value="pegawai"> Pegawai</label>
+    </fieldset>
+    <div><label for="em">Email</label><input id="em" type="email" autocomplete="username"></div>
+    <div><label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password"></div>
+    <button class="btn" id="loginBtn">Masuk</button>
+    <a href="index.html">Kembali ke toko</a>
+  </div>
+</div>
+
+<div id="app" hidden>
+  <header class="top"><div class="wrap">
+    <a class="brand" href="index.html">Lumière Beauty</a>
+    <a class="btn ghost sm" href="index.html">Lihat toko</a>
+  </div></header>
+  <main class="wrap">
+    <div class="pagehead">
+      <div><h1 id="title">Dashboard</h1><p class="hint" id="sub"></p></div>
+      <button class="btn out sm" id="logout">Keluar</button>
+    </div>
+    <nav class="tabs" id="tabs" aria-label="Menu panel"></nav>
+    <section id="content"></section>
+  </main>
+</div>
+
+<dialog id="dlg">
+  <h2 id="dlgTitle">Produk</h2>
+  <div class="form">
+    <input type="hidden" id="pid">
+    <div><label for="pn">Nama produk</label><input id="pn"></div>
+    <div><label for="pc">Kategori</label><input id="pc" placeholder="Bibir, Wajah, Mata…"></div>
+    <div><label for="pp">Harga (Rp)</label><input id="pp" type="number" min="0"></div>
+    <div><label for="ps">Stok</label><input id="ps" type="number" min="0"></div>
+    <div><label for="pi">URL gambar (opsional)</label><input id="pi" type="url"></div>
+    <div><label for="pd">Deskripsi</label><textarea id="pd" rows="2"></textarea></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end">
+      <button class="btn ghost" id="dlgCancel">Batal</button><button class="btn" id="dlgSave">Simpan produk</button>
+    </div>
+  </div>
+</dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="js/config.js"></script>
+<script src="js/common.js"></script>
+<script src="js/admin.js"></script>
+</body></html>
